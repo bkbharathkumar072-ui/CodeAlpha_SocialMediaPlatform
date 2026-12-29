@@ -1,0 +1,13 @@
+{
+  "name": "socialspace-media",
+  "version": "1.1.0",
+  "private": true,
+  "description": "SocialSpace media-sharing social network demo",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
