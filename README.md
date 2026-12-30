@@ -2,7 +2,7 @@
 
 > Media-sharing social network built with only Node.js core modules.
 
-**Live demo:** `<YOUR-RENDER-URL>`
+**Live demo:** (https://socialspace-rpde.onrender.com)
 
 ## Features
 - Register, log in and log out (salted `scrypt` password hashes)
