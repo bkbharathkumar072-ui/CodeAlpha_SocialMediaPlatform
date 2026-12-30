@@ -1,48 +1,52 @@
-# SocialSpace – Media Sharing Edition
+# SocialSpace
 
-A runnable Node.js full-stack social media demo with image, video and audio attachments.
+> Media-sharing social network built with only Node.js core modules.
+
+**Live demo:** `<YOUR-RENDER-URL>`
 
 ## Features
-- Register and log in; passwords are salted and hashed with Node.js `scrypt`
-- Create text posts or posts containing up to 6 image, audio or video files
-- Preview selected file names before publishing
-- View uploaded images, play videos and play audio in the feed
-- Like posts and add comments
-- Persistent JSON data in `data/db.json`; uploaded files in `uploads/`
+- Register, log in and log out (salted `scrypt` password hashes)
+- Text posts up to 2,000 characters
+- Up to 6 image, video or audio files per post, 25 MB each
+- Community feed with likes and comments
+- No third-party runtime dependencies
 
-## Requirements and run
-Node.js 18+ is required. No third-party npm packages are needed.
+## Tech stack
+Node.js (`http`, `fs`, `crypto`) · HTML/CSS/JavaScript · JSON file storage · Render
 
-```powershell
-npm.cmd install
-npm.cmd start
+## Project structure
+```text
+├── server.js      # API, uploads, static files
+├── public/        # index.html, app.js, style.css
+├── render.yaml
+├── package.json
+├── data/db.json   # created at runtime
+└── uploads/       # created at runtime
 ```
 
-Open http://localhost:3001.
-
-If port 3001 is busy:
-```powershell
-$env:PORT=3004
-npm.cmd start
+## Run locally
+Requires Node.js 18 or newer.
+```bash
+git clone https://github.com/bharath71000-max/SocialSpace.git
+cd SocialSpace
+npm install
+npm start            # http://localhost:3001
 ```
 
-## Upload limits and formats
-Maximum 6 attachments per post, 25 MB per file. Supported MIME types include JPEG, PNG, GIF, WebP; MP4, WebM, OGG, QuickTime; MP3, WAV, OGG, WebM, AAC and MP4 audio. Actual playback depends on the browser's codec support.
+## Environment variables
 
-## Deploy to Render
+| Name | Purpose | Default |
+|---|---|---|
+| `PORT` | Server port | 3001 |
+| `STORAGE_DIR` | Folder for `data/` and `uploads/` | Project folder |
 
-1. Push this project to a GitHub repository.
-2. In Render, choose **New + → Web Service** and connect that repository.
-3. Use these settings:
-   - **Runtime:** Node
-   - **Build command:** `npm install`
-   - **Start command:** `npm start`
-   - **Health check path:** `/health`
-4. Add an environment variable: `STORAGE_DIR=/var/data`.
-5. Add a persistent disk to the service with mount path `/var/data` and a size that suits your uploads. Persistent disks are a paid Render feature.
-6. Deploy. Your app will be available at the Render URL.
+## Deployment (Render)
+- Runtime: Node · Build: `npm install` · Start: `npm start` · Health check: `/health`
+- For permanent data, use a paid instance with a disk mounted at `/var/data` and set `STORAGE_DIR=/var/data`. The included `render.yaml` describes this setup (`starter` plan, 1 GB disk).
+- On a free instance, leave `STORAGE_DIR` unset. Posts, accounts and uploads are lost on restart, redeploy or spin-down.
 
-The app listens on Render's `PORT` environment variable automatically. The persistent disk stores both the JSON database and uploaded media under `/var/data`. Do not use the free ephemeral filesystem if you need uploads and accounts to survive redeploys.
+## Notes
+Educational demo. Do not store sensitive or private content. All signed-in users can see each author's name and email.
 
-## Important
-This is an educational local demo, not a production-ready social network. The JSON store and in-memory sessions are not designed for concurrent production traffic. Before public deployment, add a production database, durable sessions, CSRF protection, rate limiting, moderation, malware scanning, storage quotas and access controls. Back up both `data/` and `uploads/`.
+## Author
+Bharath Kumar · [GitHub](https://github.com/bharath71000-max) · [LinkedIn](https://linkedin.com/in/bharath-kumar-833471391)
